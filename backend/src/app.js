@@ -2,10 +2,11 @@ import express from 'express'
 import helmet from 'helmet'
 import cors from 'cors'
 import morgan from 'morgan'
+import { env } from './config/env.js'
 const app = express();
 app.use(helmet());
 app.use(cors({
-    origin : process.env.ClIENT_URL || "http://localhost:3000",
+    origin : env.CLIENT_URL ,
     credentails : true,
 
 }))
